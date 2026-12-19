@@ -1,0 +1,184 @@
+{
+  "url": "https://shankulpatel.github.io/",
+  "updated": "December 20, 2026",
+  "name": "Shankul Patel",
+  "name_hi": "शांकुल पटेल",
+  "pronouns": "he/him",
+  "role": "PhD Scholar",
+  "institute": "IIT Roorkee",
+  "intro": "I work on deep learning and multimodal learning, across language and vision, with a particular focus on applications to real-world challenges.",
+  "home_intro": "I’m a PhD scholar in the Computer Science &amp; Engineering department of IIT Roorkee, supervised by <a href=\"https://www.iitr.ac.in/~CSE/Pravendra_Singh\" target=\"_blank\" rel=\"noopener\">Dr Pravendra Singh</a>. Before this, I completed an MTech in Data Science and an MCA at Jawaharlal Nehru University, New Delhi.",
+  "highlights": [
+    { "big": "AIR 7", "title": "UGC NET with JRF, Dec 2024", "detail": "Computer Science and Applications. Percentile 99.9779354" },
+    { "big": "MeitY", "title": "Vishveshwarya Fellowship", "detail": "Recipient of the fellowship awarded by MeitY" },
+    { "big": "GATE", "title": "Qualified in two papers", "detail": "Data Science and AI in 2024 and 2025. Computer Science and IT in 2023" }
+  ],
+  "bio": [
+    "Greetings! I’m Shankul Patel, an aspiring <strong>AI researcher</strong>, currently pursuing a <strong>Doctor of Philosophy (PhD)</strong> in the <strong>Computer Science &amp; Engineering (CSE)</strong> department of <strong>IIT Roorkee</strong>. I completed a <strong>Master of Technology (Data Science)</strong> at <strong>Jawaharlal Nehru University (JNU)</strong>, New Delhi, in 2025. I also did my <strong>Master of Computer Applications (MCA)</strong> at JNU in 2023, where I built a solid foundation in computer science and computational thinking.",
+    "My research interests include <strong>Deep Learning, Multimodal Learning, Natural Language Processing (NLP), Large Language Models (LLMs), Computer Vision, and Embedded Systems</strong>, with a particular focus on their applications in real-world challenges. I am passionate about exploring the intersection of these domains and leveraging cutting-edge techniques to solve complex problems.",
+    "Thank you for visiting my website! Feel free to explore my work and connect for potential collaborations."
+  ],
+  "resume": "src/spatelResume.pdf",
+  "contact": {
+    "lab": "Intelligent Systems Lab (ISL)",
+    "department": "Computer Science & Engineering (CSE)",
+    "institute": "Indian Institute of Technology, Roorkee",
+    "mobile": "(+91) 9569770695",
+    "whatsapp": "https://wa.me/919569770695",
+    "email": "shankul_p@cs.iitr.ac.in",
+    "email_personal": "spatel280400@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sp2804",
+    "github": "https://github.com/ShankulPatel",
+    "show_github": false
+  },
+  "interests": [
+    { "id": "dl", "name": "Deep Learning" },
+    { "id": "mm", "name": "Multimodal Learning" },
+    { "id": "nlp", "name": "Natural Language Processing" },
+    { "id": "llm", "name": "Large Language Models" },
+    { "id": "cv", "name": "Computer Vision" },
+    { "id": "es", "name": "Embedded Systems" }
+  ],
+  "links": [
+    { "name": "Multimodal Visual Understanding and Description", "kind": "MTech dissertation", "href": "research.html#projects", "topics": ["dl", "mm", "nlp", "cv"] },
+    { "name": "Attention Is All You Need", "kind": "Paper review", "href": "blogs.html", "topics": ["dl", "nlp", "llm"] },
+    { "name": "Deep Learning for Computer Vision", "kind": "NPTEL certificate", "href": "about.html#certificates", "topics": ["dl", "cv"] },
+    { "name": "Bi-functional glucose Sens-Tra sensor", "kind": "Published paper, 2025", "href": "research.html#publications", "topics": ["es"] },
+    { "name": "Self-Powered Sensor using TEH and ESP-32", "kind": "MCA project", "href": "research.html#projects", "topics": ["es"] },
+    { "name": "Glucose Measurement using Arduino UNO", "kind": "Contributed talk, IIT Delhi", "href": "research.html#projects", "topics": ["es"] }
+  ],
+  "publications": [
+    {
+      "title": "Bi-functional glucose Sensing-Transmission (Sens-Tra) sensor for IoT-based applications",
+      "authors": ["Swati Todi", "Shankul Patel", "Poonam Agarwal"],
+      "venue": "Ad Hoc Networks (Elsevier)",
+      "type": "Journal",
+      "status": "Published",
+      "year": "2025",
+      "area": "Cyber Physical Systems",
+      "affiliation": "Jawaharlal Nehru University",
+      "doi": "10.1016/j.adhoc.2025.104086",
+      "pdf": "",
+      "bibtex": "@article{todi2025senstra,\n  title   = {Bi-functional glucose Sensing-Transmission (Sens-Tra) sensor for IoT-based applications},\n  author  = {Todi, Swati and Patel, Shankul and Agarwal, Poonam},\n  journal = {Ad Hoc Networks},\n  year    = {2025},\n  doi     = {10.1016/j.adhoc.2025.104086}\n}"
+    },
+    {
+      "title": "Correlation Study of the Received Signal Strength Indicator (RSSI) relative to Glucose Concentration using ESP8266-01 Wi-Fi Module",
+      "authors": ["Swati Todi", "Shankul Patel", "Poonam Agarwal"],
+      "venue": "",
+      "type": "",
+      "status": "Communicated",
+      "year": "",
+      "area": "",
+      "affiliation": "",
+      "doi": "",
+      "pdf": "",
+      "bibtex": ""
+    }
+  ],
+  "projects": [
+    {
+      "title": "Multimodal Visual Understanding and Description",
+      "kind": "MTech dissertation",
+      "years": "2023–2025",
+      "image": "scss",
+      "alt": "Entrance sign of the School of Computer and Systems Sciences at JNU",
+      "description": "",
+      "facts": [
+        ["Degree", "Master of Technology, Data Science"],
+        ["Supervisor", "<a href=\"https://www.jnu.ac.in/content/schand\" target=\"_blank\" rel=\"noopener\">Prof. Satish Chand</a>"],
+        ["University", "Jawaharlal Nehru University, New Delhi"]
+      ]
+    },
+    {
+      "title": "Glucose Measurement using Arduino UNO Interfaced with ESP-01 Wi-Fi Module Having PDMS Cavity Integrated on Top",
+      "kind": "Contributed talk",
+      "years": "February 25, 2023",
+      "image": "contriTalk",
+      "alt": "Title slide of the contributed talk by Swati Todi and Shankul Patel",
+      "description": "",
+      "facts": [
+        ["Event", "One-day workshop on MEMS, NEMS and Microfluidics, organised by IIT Delhi"],
+        ["Authors", "Swati Todi and Shankul Patel"],
+        ["Lab", "Microsystems Lab, School of Computer &amp; Systems Sciences, JNU"]
+      ]
+    },
+    {
+      "title": "Self-Powered Sensor using TEH and ESP-32",
+      "kind": "MCA project",
+      "years": "2021–2023",
+      "image": "dst5",
+      "alt": "Shankul Patel with two colleagues beside research posters and a laptop at the JNU stall",
+      "description": "A step counter based on a triboelectric energy harvester (TEH) using ESP32.",
+      "facts": [
+        ["Degree", "Master of Computer Applications, Computer Science"],
+        ["Supervisor", "<a href=\"https://www.jnu.ac.in/content/poonamgoel\" target=\"_blank\" rel=\"noopener\">Dr. Poonam Agarwal</a>"],
+        ["Special thanks", "Dr. Amit Sharma"],
+        ["University", "Jawaharlal Nehru University, New Delhi"]
+      ]
+    }
+  ],
+  "education": [
+    { "years": "2025–present", "degree": "Doctor of Philosophy (PhD)", "stream": "Artificial Intelligence (AI)", "school": "IIT Roorkee", "url": "https://www.iitr.ac.in/", "marks": "", "notes": ["Supervisor: <a href=\"https://www.iitr.ac.in/~CSE/Pravendra_Singh\" target=\"_blank\" rel=\"noopener\">Dr Pravendra Singh</a>"] },
+    { "years": "2023–2025", "degree": "Master of Technology (MTech)", "stream": "Data Science", "school": "Jawaharlal Nehru University, New Delhi", "url": "https://www.jnu.ac.in/node", "marks": "8.41/9", "notes": ["Supervisor: <a href=\"https://www.jnu.ac.in/content/schand\" target=\"_blank\" rel=\"noopener\">Prof. Satish Chand</a>", "Dissertation: <em>Multimodal Visual Understanding and Description</em>"] },
+    { "years": "2021–2023", "degree": "Master of Computer Applications (MCA)", "stream": "Computer Science", "school": "Jawaharlal Nehru University, New Delhi", "url": "https://www.jnu.ac.in/node", "marks": "7.13/9", "notes": ["Supervisor: <a href=\"https://www.jnu.ac.in/content/poonamgoel\" target=\"_blank\" rel=\"noopener\">Dr. Poonam Agarwal</a>", "Project: <em>Self-Powered Sensor using TEH and ESP-32</em>", "Special thanks to Dr. Amit Sharma"] },
+    { "years": "2017–2020", "degree": "Bachelor of Computer Applications (BCA)", "stream": "Computer Science", "school": "CSJM University Kanpur (PPN PG College)", "url": "", "marks": "66.13%", "notes": [] },
+    { "years": "2015–2017", "degree": "Intermediate", "stream": "Physics, Chemistry, Maths", "school": "UP Board (BN Inter College)", "url": "", "marks": "82.4%", "notes": [] },
+    { "years": "2013–2015", "degree": "High School", "stream": "", "school": "UP Board", "url": "", "marks": "82.3%", "notes": [] }
+  ],
+  "skills": [
+    { "group": "Artificial Intelligence", "items": ["AI & ML", "Deep Learning", "Natural Language Processing", "Large Language Models (LLMs)", "Computer Vision", "Data Mining"] },
+    { "group": "Computer Science", "items": ["Theory of Computation", "Data Structures", "Algorithms", "Database Systems", "Computer Networks", "Network Security and Cryptography", "Internet of Things"] },
+    { "group": "Mathematics", "items": ["Linear Algebra", "Probability and Statistics", "Information Theory", "Optimization", "Calculus"] },
+    { "group": "Programming", "items": ["Python, PyTorch", "C/C++", "HuggingFace", "LaTeX", "Git and GitHub"] }
+  ],
+  "achievements": [
+    { "title": "Vishveshwarya Fellowship", "detail": "Recipient, awarded by MeitY", "year": "" },
+    { "title": "UGC NET with JRF (Junior Research Fellowship)", "detail": "Computer Science and Applications. Percentile 99.9779354", "year": "Dec 2024", "mark": "AIR 7" },
+    { "title": "GATE", "detail": "Data Science and Artificial Intelligence", "year": "2024, 2025" },
+    { "title": "GATE", "detail": "Computer Science and Information Technology", "year": "2023" },
+    { "title": "UGC NET", "detail": "Computer Science and Applications", "year": "2022, 2023, 2024" }
+  ],
+  "certificates": [
+    { "title": "Deep Learning for Computer Vision", "from": "NPTEL (IIT-H)", "instructor": "Vineeth N Balasubramanian", "year": "Nov 2024", "marks": "67%", "file": "src/DL_4_CV.pdf" }
+  ],
+  "activities": [
+    {
+      "title": "Vishwavidyalaya Anusandhan Utsav 2023",
+      "place": "Dr Ambedkar International Center, New Delhi",
+      "date": "April 24, 2023",
+      "text": "Participated in the Utsav 2023 by <strong>DST (Department of Science and Technology)</strong> at Dr. Ambedkar International Center, New Delhi. Represented the School of Computer and Systems Sciences (SC&amp;SS), JNU New Delhi, by presenting the poster at the JNU stall from the Microsystems Lab under the supervision of Dr. Poonam Agarwal (currently Associate Professor at the SC&amp;SS, JNU). Hon’ble Minister <strong>Dr. Jitendra Singh</strong> launched the <strong>SUPREME</strong> program.",
+      "images": [["dst2", "Visitors at the Jawaharlal Nehru University stall"], ["dst5", "Shankul Patel with two colleagues beside the research posters"], ["dst1", "Seated statue in the hall of the Dr Ambedkar International Center"], ["dst3", "Crowd gathered in front of the JNU stall"], ["dst4", "Visitors speaking with presenters at the JNU stall"]]
+    },
+    {
+      "title": "RIISE 2023 Program",
+      "place": "IIIT Delhi",
+      "date": "May 11, 2023",
+      "text": "<strong>Prof. Manindra Agrawal (IITK)</strong> was the keynote speaker, highlighting the effectiveness and relevance of <strong>“Research from First Principles”</strong> in the era of Artificial Intelligence and Deep Learning. He shared his thoughts on how he predicted the waves of the CORONA epidemic just by using simple differential equations. It was a very refreshing session to hear from him. In the <strong>Industry 4.0</strong> session, speakers articulated how AI is being used in 4.0. There were many poster presentations on many topics, including AI and Communications.",
+      "images": [["iiitd", "Campus lawns and buildings at IIIT Delhi"], ["riise1", "Keynote talk titled Research from First Principles"], ["riise2", "RIISE 2023 delegate badge of Shankul Patel"]]
+    }
+  ],
+  "gallery": [
+    ["admin2", "Administration Building"],
+    ["jnu_convention", "JNU Convention Center"],
+    ["jawaharlal", "Statue of Jawaharlal Nehru"],
+    ["jnu_night", "A Night in JNU"],
+    ["scss", "School of Computer & Systems Sciences (SC&SS)"],
+    ["scooter", "An Abandoned Scooter in Campus"],
+    ["stadium", "JNU Stadium Ground"],
+    ["admin", "Administration Building"]
+  ],
+  "posts": [
+    {
+      "title": "Attention Is All You Need",
+      "paper": "Vaswani et al., 2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "author": "Shankul Patel",
+      "date": "Jan 10, 2025",
+      "read": "5 min read",
+      "tags": ["Transformers", "NLP"],
+      "level": "Intermediate",
+      "heading": "Key idea",
+      "body": "The Transformer model has revolutionized the field of natural language processing (NLP) by introducing a mechanism called self-attention, enabling models to focus on relevant parts of the input sequence. This blog explores the intricacies of the Transformer architecture, its advantages over traditional RNN-based models, and its applications in various domains."
+    }
+  ]
+}
