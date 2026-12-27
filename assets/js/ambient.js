@@ -1,7 +1,10 @@
 /* Ambient experience: a live local clock and greeting, and a faint layer behind the page that
    follows the visitor's local time and, once they choose to share their location, the weather
    there (Open-Meteo, no API key). Lighting is CSS gradients, clouds and fog are slow CSS drifts,
-   and rain, snow and stars are drawn on one small canvas.
+   and rain, snow, stars and floating motes of light are drawn on one small canvas.
+
+   Interaction: a soft light follows the mouse and pushes nearby particles aside, stars near the
+   pointer link up to it, and a click or tap sends a ripple through the particles.
 
    Clock: any element with data-ambient-clock shows the greeting, date and time. Pages without
    one get a small clock in the footer.
@@ -12,11 +15,11 @@
    AmbientWeather.simulate('snow', 'night'), AmbientWeather.live(), AmbientWeather.state. */
 (() => {
   const CONFIG = {
-    intensity: 1,          // scales every opacity: 0.5 is fainter, 1.5 stronger (0 to 3)
+    intensity: 1.4,        // scales every opacity: 0.5 is fainter, 1.5 stronger (0 to 3)
     density: 1,            // scales how many raindrops, snowflakes and stars there are
     refreshMinutes: 30,    // how often the weather is checked while the page is open
     timeoutMs: 8000,       // give up on the weather service after this long
-    parallax: 6,           // how far, in pixels, the particles follow the pointer (0 turns it off)
+    parallax: 14,          // how far, in pixels, the particles follow the pointer (0 turns it off)
   };
 
   const root = document.documentElement;
@@ -86,6 +89,8 @@
         snow: { wash: [196, 212, 240, .035], dim: .5 },
       },
       rain: [196, 214, 255], snow: [236, 243, 255], star: [222, 232, 255],
+      mote: { morning: [255, 206, 160], day: [210, 226, 255], evening: [255, 180, 150], night: [200, 214, 255] },
+      halo: .15,
     },
     light: {
       phase: {
@@ -102,6 +107,8 @@
         snow: { wash: [120, 140, 180, .035], dim: .5 },
       },
       rain: [62, 82, 132], snow: [112, 132, 178], star: null, // stars would not read on a light page
+      mote: { morning: [196, 120, 50], day: [70, 110, 180], evening: [168, 86, 118], night: [60, 80, 150] },
+      halo: .17,
     },
   };
   const rgba = (c, k = 1) => (c ? `rgba(${c[0]},${c[1]},${c[2]},${Math.min(1, c[3] * k * intensity).toFixed(4)})` : 'rgba(0,0,0,0)');
@@ -126,7 +133,10 @@
 
   // ---------- particles ----------
 
-  const field = { mode: '', items: [], w: 0, h: 0, dpr: 1, raf: 0, last: 0, fps: 30, colour: null };
+  const field = { mode: '', items: [], w: 0, h: 0, dpr: 1, raf: 0, last: 0, fps: 30, colour: null, halo: null };
+  const pointer = { x: -1e4, y: -1e4, on: false, at: 0 };
+  const ripples = [];
+  const REACH = 150, PUSH = 46, RING = 1400, RING_R = 340;
 
   const seed = (mode, amount) => {
     const { w, h } = field, area = w * h, k = CONFIG.density * (smallMQ.matches ? .5 : 1);
@@ -134,14 +144,36 @@
     let n = 0;
     if (mode === 'rain') n = Math.min(130, area / 21000 * amount * k);
     if (mode === 'snow') n = Math.min(70, area / 36000 * amount * k);
-    if (mode === 'stars') n = Math.min(48, area / 42000 * k);
+    if (mode === 'stars') n = Math.min(56, Math.max(18, area / 36000 * k));
+    if (mode === 'motes') n = Math.min(46, Math.max(12, area / 26000 * amount * k));
     field.items = Array.from({ length: Math.round(n) }, () => {
       if (mode === 'rain') return { x: rnd(0, w), y: rnd(-h, h), len: rnd(9, 20), v: rnd(230, 380) };
       if (mode === 'snow') return { x: rnd(0, w), y: rnd(-h, h), r: rnd(.7, 1.8), v: rnd(16, 36), p: rnd(0, 6.28), s: rnd(.25, .6), a: rnd(.18, .42) };
-      return { x: rnd(0, w), y: rnd(0, h * .72), r: rnd(.5, 1.2), a: rnd(.12, .4), p: rnd(0, 6.28), s: rnd(.6, 1.5) };
+      if (mode === 'motes') return { x: rnd(0, w), y: rnd(0, h), r: rnd(1, 2.6), a: rnd(.2, .5), vx: rnd(-5, 5), vy: rnd(-13, -4), p: rnd(0, 6.28), s: rnd(.3, .8) };
+      return { x: rnd(0, w), y: rnd(0, h * .78), r: rnd(.6, 1.5), a: rnd(.22, .6), p: rnd(0, 6.28), s: rnd(.6, 1.5) };
     });
-    field.fps = mode === 'stars' ? 12 : smallMQ.matches ? 24 : 30;
+    field.fps = smallMQ.matches ? 24 : 30;
   };
+
+  // Where a particle is drawn once the pointer and any ripples have pushed it (ox, oy), and how
+  // close it is to them (near, 0 to 1). The particle's own position is left alone, so it settles back.
+  let px = 0, py = 0, sx = 0, sy = 0, ox = 0, oy = 0, near = 0, now = 0;
+  const displace = (x, y) => {
+    ox = x; oy = y; near = 0;
+    if (pointer.on) {
+      const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+      if (d2 < REACH * REACH && d2 > 1) {
+        const d = Math.sqrt(d2), k = 1 - d / REACH, f = k * k * PUSH / d;
+        near = k; ox += dx * f; oy += dy * f;
+      }
+    }
+    for (const r of ripples) {
+      const age = (now - r.t0) / RING, dx = x - (r.x - sx), dy = y - (r.y - sy);
+      const d = Math.sqrt(dx * dx + dy * dy) || 1, band = 1 - Math.abs(d - age * RING_R) / 50;
+      if (band > 0) { const f = band * 24 * (1 - age) / d; ox += dx * f; oy += dy * f; near = Math.max(near, band * (1 - age)); }
+    }
+  };
+  const alpha = v => Math.min(1, v * intensity).toFixed(3);
 
   const draw = (dt, t) => {
     const { w, h, items, mode, colour: c, dpr } = field;
@@ -149,19 +181,38 @@
     ctx.clearRect(0, 0, cv.width, cv.height);
     tilt.x += (tilt.tx - tilt.x) * .06; tilt.y += (tilt.ty - tilt.y) * .06;
     const depth = mode === 'stars' ? .5 : 1;
-    ctx.setTransform(dpr, 0, 0, dpr, tilt.x * depth * dpr, tilt.y * depth * dpr);
+    sx = tilt.x * depth; sy = tilt.y * depth; px = pointer.x - sx; py = pointer.y - sy; now = t;
+    while (ripples.length && t - ripples[0].t0 > RING) ripples.shift();
+    ctx.setTransform(dpr, 0, 0, dpr, sx * dpr, sy * dpr);
+
+    // a soft light under the mouse
+    if (pointer.on && fine && field.halo) {
+      const g = ctx.createRadialGradient(px, py, 0, px, py, 280);
+      g.addColorStop(0, `rgba(${field.halo},${alpha(field.haloA)})`);
+      g.addColorStop(1, `rgba(${field.halo},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(px - 280, py - 280, 560, 560);
+    }
+    // rings where the visitor clicked or tapped
+    ctx.lineWidth = 1;
+    for (const r of ripples) {
+      const age = (t - r.t0) / RING;
+      ctx.strokeStyle = `rgba(${c},${alpha(.38 * (1 - age) * (1 - age))})`;
+      ctx.beginPath(); ctx.arc(r.x - sx, r.y - sy, age * RING_R, 0, 6.2832); ctx.stroke();
+    }
+
     if (mode === 'rain') {
       // Three alpha buckets keep it to three strokes a frame.
       for (let b = 0; b < 3; b++) {
-        ctx.strokeStyle = `rgba(${c},${Math.min(1, (.045 + b * .035) * intensity).toFixed(3)})`;
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(${c},${alpha(.045 + b * .035)})`;
         ctx.beginPath();
         for (let i = b; i < items.length; i += 3) {
           const d = items[i];
           d.y += d.v * dt; d.x += d.v * .06 * dt;
           if (d.y > h + 20) { d.y = -d.len - Math.random() * 120; d.x = Math.random() * w; }
           if (d.x > w + 10) d.x -= w + 20;
-          ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + d.len * .06, d.y + d.len);
+          displace(d.x, d.y);
+          ctx.moveTo(ox, oy); ctx.lineTo(ox + d.len * .06, oy + d.len);
         }
         ctx.stroke();
       }
@@ -169,26 +220,51 @@
       ctx.fillStyle = `rgb(${c})`;
       for (const f of items) {
         f.y += f.v * dt; f.p += f.s * dt;
-        const x = f.x + Math.sin(f.p) * 14;
         if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-        ctx.globalAlpha = Math.min(1, f.a * intensity);
-        ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill();
+        displace(f.x + Math.sin(f.p) * 14, f.y);
+        ctx.globalAlpha = Math.min(1, f.a * (1 + near) * intensity);
+        ctx.beginPath(); ctx.arc(ox, oy, f.r, 0, 6.2832); ctx.fill();
       }
-      ctx.globalAlpha = 1;
-    } else if (mode === 'stars') {
+    } else if (mode === 'motes') {
       ctx.fillStyle = `rgb(${c})`;
       const s = t / 1000;
-      for (const st of items) {
-        ctx.globalAlpha = Math.min(1, st.a * (.55 + .45 * Math.sin(s * st.s * .7 + st.p)) * intensity);
-        ctx.fillRect(st.x, st.y, st.r * 1.6, st.r * 1.6);
+      for (const f of items) {
+        f.p += f.s * dt;
+        f.x += (f.vx + Math.sin(f.p) * 4) * dt; f.y += f.vy * dt;
+        if (f.y < -10) { f.y = h + 10; f.x = Math.random() * w; }
+        if (f.x < -10) f.x += w + 20; else if (f.x > w + 10) f.x -= w + 20;
+        displace(f.x, f.y);
+        ctx.globalAlpha = Math.min(1, f.a * (.7 + .3 * Math.sin(s * f.s + f.p)) * (1 + 1.6 * near) * intensity);
+        ctx.beginPath(); ctx.arc(ox, oy, f.r * (1 + .5 * near), 0, 6.2832); ctx.fill();
       }
-      ctx.globalAlpha = 1;
+    } else if (mode === 'stars') {
+      const s = t / 1000;
+      // faint lines from the pointer to the stars around it
+      if (pointer.on) {
+        ctx.lineWidth = .6;
+        for (const st of items) {
+          const dx = st.x - px, dy = st.y - py, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 220) {
+            ctx.strokeStyle = `rgba(${c},${alpha((1 - d / 220) * .32)})`;
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(st.x, st.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = `rgb(${c})`;
+      for (const st of items) {
+        displace(st.x, st.y);
+        ctx.globalAlpha = Math.min(1, st.a * (.55 + .45 * Math.sin(s * st.s * .7 + st.p)) * (1 + 1.4 * near) * intensity);
+        const r = st.r * 1.6 * (1 + .6 * near);
+        ctx.fillRect(ox - r / 2, oy - r / 2, r, r);
+      }
     }
+    ctx.globalAlpha = 1;
   };
 
   const frame = t => {
     field.raf = requestAnimationFrame(frame);
-    if (t - field.last < 1000 / field.fps - 2) return;
+    const idle = !ripples.length && !(pointer.on && t - pointer.at < 3000) && (field.mode === 'stars' || field.mode === 'motes');
+    if (t - field.last < 1000 / (idle ? 15 : field.fps) - 2) return;
     const dt = field.last ? Math.min(.1, (t - field.last) / 1000) : 0;
     field.last = t;
     draw(dt, t);
@@ -264,7 +340,9 @@
     if (motion && wx.kind === 'rain') { mode = 'rain'; colour = P.rain; }
     else if (motion && wx.kind === 'snow') { mode = 'snow'; colour = P.snow; }
     else if (motion && phase === 'night' && (wx.kind === 'clear' || wx.kind === 'none') && P.star) { mode = 'stars'; colour = P.star; }
-    setParticles(mode, wx.amount || 1, colour);
+    else if (motion) { mode = 'motes'; colour = P.mote[phase]; }
+    field.halo = glow.slice(0, 3).join(','); field.haloA = P.halo * dim;
+    setParticles(mode, mode === 'motes' ? (wx.kind === 'cloudy' || wx.kind === 'fog' ? .6 : 1) : wx.amount || 1, colour);
     state.phase = phase;
     describe();
   };
@@ -471,9 +549,19 @@
   const onMedia = () => { if (layer) paint(); };
   (reduceMQ.addEventListener ? reduceMQ.addEventListener('change', onMedia) : reduceMQ.addListener(onMedia));
 
-  if (fine && CONFIG.parallax) addEventListener('pointermove', e => {
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true; pointer.at = performance.now();
     tilt.tx = (e.clientX / innerWidth - .5) * -2 * CONFIG.parallax;
     tilt.ty = (e.clientY / innerHeight - .5) * -2 * CONFIG.parallax;
+  }, { passive: true });
+  const away = () => { pointer.on = false; };
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget) away(); }); // the mouse left the window
+  addEventListener('blur', away);
+  addEventListener('pointerdown', e => {
+    if (!field.mode || e.button > 0) return;
+    ripples.push({ x: e.clientX, y: e.clientY, t0: performance.now() });
+    if (ripples.length > 4) ripples.shift();
   }, { passive: true });
 
   buildControl();
