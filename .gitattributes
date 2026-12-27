@@ -1,0 +1,7 @@
+# Keep Unix line endings in the working folder too, so build.py hashes the same
+# bytes GitHub serves and uploaded files never differ only by line endings.
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+*.jpg binary
+*.pdf binary

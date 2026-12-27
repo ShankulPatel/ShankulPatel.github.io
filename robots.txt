@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shankulpatel.github.io/sitemap.xml
